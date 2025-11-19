@@ -1,10 +1,8 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
 import { Event, Demand, AIDemandSuggestion, AIAnalysisResult } from "../types";
 
-const apiKey = process.env.API_KEY || '';
-
-const ai = new GoogleGenAI({ apiKey });
+// The API key must be obtained exclusively from the environment variable process.env.API_KEY.
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 // Helper to clean AI response (strip markdown code blocks)
 const parseJSON = (text: string) => {
@@ -18,7 +16,10 @@ const parseJSON = (text: string) => {
 };
 
 export const generateDemandsForEvent = async (event: Event): Promise<AIDemandSuggestion[]> => {
-  if (!apiKey) return [];
+  if (!process.env.API_KEY) {
+    console.warn("API Key missing. AI features disabled.");
+    return [];
+  }
 
   try {
     const prompt = `
@@ -62,7 +63,7 @@ export const generateDemandsForEvent = async (event: Event): Promise<AIDemandSug
 };
 
 export const analyzeProjectRisks = async (events: Event[], demands: Demand[]): Promise<AIAnalysisResult> => {
-  if (!apiKey) return { summary: "Configure a API Key para ver insights.", criticalAlerts: [] };
+  if (!process.env.API_KEY) return { summary: "API Key não configurada.", criticalAlerts: [] };
 
   try {
     // Prepare context for AI
