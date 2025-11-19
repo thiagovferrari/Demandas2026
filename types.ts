@@ -1,0 +1,64 @@
+
+export enum Priority {
+  LOW = 'Baixa',
+  MEDIUM = 'Média',
+  HIGH = 'Alta'
+}
+
+export enum Status {
+  PENDING = 'Pendente',
+  IN_PROGRESS = 'Em Andamento',
+  DONE = 'Concluído'
+}
+
+export type EventStatus = 'ACTIVE' | 'PROSPECT' | 'COMPLETED';
+
+export interface Demand {
+  id: string;
+  eventId: string;
+  title: string;
+  description?: string;
+  priority: Priority;
+  status: Status;
+  dueDate?: string; 
+}
+
+export interface Event {
+  id: string;
+  title: string;
+  date: string;
+  location: string;
+  description: string;
+  status: EventStatus;
+  imageUrl?: string; // Base64 image
+}
+
+export interface Client {
+  id: string;
+  name: string;
+  company: string;
+  role: string;
+  email: string;
+  phone: string;
+  status: 'Potential' | 'Active' | 'Inactive';
+  notes: string;
+}
+
+export interface Note {
+  id: string;
+  content: string;
+  createdAt: string;
+  color: string; // for visual variety
+}
+
+export interface AIDemandSuggestion {
+  title: string;
+  priority: string; 
+  description: string;
+}
+
+export interface AIAnalysisResult {
+  summary: string;
+  criticalAlerts: string[];
+  topPriorityId?: string;
+}
